@@ -27,6 +27,88 @@ header{height:78px;display:flex;align-items:center;justify-content:space-between
 footer{background:var(--ink);color:#e9e2d5;padding:45px 0 30px}.footrow{display:flex;justify-content:space-between;gap:25px;align-items:center}.footrow p{font-size:10px;color:#aaa395;line-height:2}.footbrand{font:800 24px Alexandria,sans-serif;letter-spacing:.15em;direction:ltr}.copyright{text-align:center;border-top:1px solid #ffffff20;padding-top:20px;margin-top:28px;color:#827c70;font-size:9px}
 .sticky{display:none;position:fixed;bottom:0;left:0;right:0;background:#171612f2;padding:10px 14px;z-index:20;align-items:center;justify-content:space-between;color:white;backdrop-filter:blur(10px)}.sticky strong{font:700 20px Alexandria,sans-serif;direction:ltr}.sticky .btn{padding:13px 20px}
 @media(max-width:800px){.wrap{width:min(100% - 28px,600px)}header{height:66px}.nav{display:none}.brand{font-size:23px}.hero{grid-template-columns:1fr;gap:25px;padding:35px 0 45px}.hero h1{font-size:39px}.hero-visual,.hero-visual img{min-height:0;height:auto;aspect-ratio:1/1.08}.hero-visual img{object-fit:cover}.hero-copy{order:0}.hero-visual{order:1}.story{grid-template-columns:1fr;gap:26px}.story-photo{height:auto;aspect-ratio:4/4.2}.story-copy h2{font-size:28px}.section{padding:62px 0}#gallery{padding:52px 0 0}#gallery .section-head{padding:0 14px;margin-bottom:30px}.gallery{width:100vw}.offers{grid-template-columns:1fr;gap:18px}.offer{padding:22px}.offer.popular{margin-top:9px}.fields{grid-template-columns:1fr}.orderbox{padding:23px 17px;margin-top:32px}.footrow{align-items:flex-start;flex-direction:column}.sticky{display:flex}.hero-note{margin-bottom:5px}}
+
+/* تحسينات الهوية البصرية وتناسق الصور والباقات ونموذج الطلب */
+:root{--gold:#b88a45;--line:rgba(23,22,18,.12);--muted:#716b60}
+.topline{font-size:11px;letter-spacing:0;padding:12px 15px}
+header{border-bottom-color:#ded8cc}
+.header-cta,.btn{border-radius:5px}
+.header-cta{padding:13px 23px}
+.hero{gap:clamp(30px,5vw,68px);padding-top:64px;padding-bottom:76px}
+.hero-copy{max-width:520px}
+.hero h1{letter-spacing:0;line-height:1.42}
+.lead{font-size:14px;line-height:2.25}
+.hero-visual{min-height:0;padding:10px;background:linear-gradient(145deg,#eee8dc,#d6cbbb);border:1px solid #d0c6b5;box-shadow:0 22px 55px rgba(35,29,19,.12)}
+.hero-visual:before{content:"";position:absolute;inset:17px;border:1px solid rgba(255,255,255,.55);z-index:1;pointer-events:none}
+.hero-visual img{height:500px;object-fit:cover}
+.hero-tag{bottom:25px;right:25px;z-index:2;border-radius:3px}
+.section{padding-top:92px;padding-bottom:92px}
+.section-head{margin-bottom:48px}
+.section-head h2{letter-spacing:0}
+.section-head p{max-width:560px;margin:0 auto;line-height:2.2}
+.story{gap:clamp(34px,6vw,78px)}
+.story-photo{height:500px;padding:10px;background:#e7dfd1;border:1px solid #d5cbbb;box-shadow:0 18px 42px rgba(35,29,19,.09);position:relative}
+.story-photo:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.65);pointer-events:none}
+.story-photo img{display:block}
+.story-copy h2{margin:12px 0 18px;line-height:1.65}
+.story-copy p{line-height:2.35}
+.points{gap:22px 26px}
+.point{border-top:1px solid #d6cdbf;padding-top:15px}
+#gallery{padding-top:78px}
+#gallery .section-head{margin-bottom:42px}
+.gallery{gap:22px;background:#e8e1d5;padding:24px clamp(10px,2.2vw,30px)}
+.gallery figure{position:relative;padding:12px;background:#f8f5ef;border:1px solid #d1c7b7;border-radius:5px;box-shadow:0 12px 30px rgba(30,25,17,.09);line-height:0}
+.gallery figure:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.7);pointer-events:none}
+.gallery img{width:100%;height:auto;border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.purchase{background:linear-gradient(180deg,#eee8dc 0%,#e5dccd 100%);border-top:1px solid #ded4c4;border-bottom:1px solid #ded4c4}
+.offers{gap:20px;align-items:stretch;padding:8px 0 12px}
+.offer{border:1px solid #d8cebf;border-radius:8px;padding:32px 24px 27px;background:rgba(255,255,255,.76);box-shadow:0 8px 24px rgba(37,30,19,.045);min-height:238px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.offer:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(37,30,19,.09);border-color:#b99a6a}
+.offer.selected{outline:2px solid var(--gold);outline-offset:2px;background:#fff;box-shadow:0 14px 34px rgba(91,65,29,.13)}
+.offer.selected:after{content:"✓ تم اختيارها";font-size:10px;color:#87622e;font-weight:700;margin-top:13px}
+.offer.popular:before{top:-13px;border-radius:30px;padding:7px 19px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.offer h3{font-size:18px;margin:16px 0 8px}
+.price{font-size:39px;color:#211d16;line-height:1.2}
+.offer p{font-size:11px;line-height:1.8}
+.select-label{border-top:1px solid #e7e0d5;padding-top:14px;width:100%;margin-top:17px;color:#6d542f}
+.orderbox{max-width:780px;margin:48px auto 0;padding:clamp(23px,4vw,42px);border:1px solid #e2dbcf;border-radius:10px;box-shadow:0 22px 55px rgba(40,32,20,.11);position:relative}
+.orderbox:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#8c6736,#d2b27d,#8c6736);border-radius:10px 10px 0 0}
+.orderbox h3{font-size:23px;margin-top:4px}
+.orderbox>p{font-size:12px;line-height:2;margin-bottom:28px}
+.fields{gap:18px}
+.field label{font-size:11px;font-weight:700;color:#403b32;margin-bottom:10px}
+.field input{min-height:56px;border:1px solid #d8d0c3;border-radius:6px;background:#fbfaf7;padding:16px;font-size:14px;transition:border .2s,box-shadow .2s}
+.field input:focus{border-color:#b88a45;box-shadow:0 0 0 3px rgba(184,138,69,.13)}
+.order-summary{background:#f6f2ea;border:1px solid #e7dfd2;border-radius:6px;padding:17px 18px;margin:24px 0 18px;font-size:13px}
+.order-summary strong{font-size:17px;color:#7c592b}
+.orderbox .btn{min-height:58px;border-radius:6px;font-size:14px;box-shadow:0 8px 18px rgba(23,22,18,.14)}
+.fineprint{font-size:10px;line-height:2;margin-top:16px}
+.notice{border:1px solid #e5d3b5;border-radius:6px;padding:15px}
+footer{padding-top:52px}
+.sticky{box-shadow:0 -8px 28px rgba(0,0,0,.15);padding:12px 18px}
+.sticky .btn{border-radius:5px}
+@media(max-width:800px){
+ .hero{padding-top:36px;padding-bottom:48px;gap:26px}
+ .hero-visual{padding:7px}
+ .hero-visual:before{inset:13px}
+ .hero-visual img{height:auto;aspect-ratio:1/1.08}
+ .story-photo{padding:7px;height:auto}
+ .story-photo:after{inset:13px}
+ .section{padding-top:64px;padding-bottom:64px}
+ #gallery{padding-top:58px}
+ .gallery{gap:13px;padding:13px 8px}
+ .gallery figure{padding:6px;border-radius:4px}
+ .gallery figure:after{inset:11px}
+ .offers{gap:17px;padding:5px 2px 10px}
+ .offer{min-height:0;padding:25px 20px 20px}
+ .offer.popular{margin-top:10px}
+ .orderbox{margin-top:35px;padding:27px 18px 22px;border-radius:8px}
+ .fields{gap:15px}
+ .field input{min-height:58px}
+ .order-summary{margin-top:20px}
+ .sticky{padding:10px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -34,12 +116,12 @@ footer{background:var(--ink);color:#e9e2d5;padding:45px 0 30px}.footrow{display:
 <header class="wrap"><a class="brand" href="#">ANGUS<span>TIQ</span></a><nav class="nav"><a href="#story">عن المنتج</a><a href="#gallery">التفاصيل</a><a href="#offers">الباقات</a></nav><a class="header-cta" href="#offers">اكتشف الباقات</a></header>
 <main>
 <section class="hero wrap">
-<div class="hero-copy"><div class="eyebrow">طريقة جديدة للاستمتاع بلحم أنغوس</div><h1>قرمشة تُلفت انتباهك.<br><em>ونكهة تستحق التجربة.</em></h1><p class="lead">تعرّف على شرائح أنغوستيك الرقيقة والمقرمشة من لحم أنغوس — تجربة لذيذة تضيف لمسة مختلفة إلى لحظاتك اليومية.</p><div class="hero-actions"><a class="btn" href="#offers">اختر باقتك الآن</a><a class="ghost" href="#story">اكتشف ANGUSTIQ</a></div><div class="hero-note">اختر الكمية المناسبة لك من الباقات المتاحة أدناه.</div></div>
+<div class="hero-copy"><div class="eyebrow">طريقة جديدة للاستمتاع بلحم أنغوس</div><h1>قرمشة تُلفت انتباهك.<br><em>ونكهة تستحق التجربة.</em></h1><p class="lead">تعرّف على شرائح أنغوستيك الرقيقة والمقرمشة من لحم أنغوس — تجربة لذيذة تضيف لمسة مختلفة إلى لحظاتك اليومية.</p><div class="hero-actions"><a class="btn" href="#offers">اختر باقتك الآن</a><a class="ghost" href="#story">اكتشف أنغوستيك</a></div><div class="hero-note">اختر الكمية المناسبة لك من الباقات المتاحة أدناه.</div></div>
 <div class="hero-visual"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/18055572f4e7502b370d7f1142e7f5c7.jpg" alt="شرائح أنغوس المقرمشة من أنغوستيك"><div class="hero-tag"><b>أنغوستيك / الأصلي</b>شرائح أنغوس رقيقة ومقرمشة</div></div>
 </section>
 <div class="marquee">أنغوستيك <span>✦</span> شرائح رقيقة ومقرمشة <span>✦</span> لحم أنغوس <span>✦</span> قرمشة بطابع مميز <span>✦</span> أنغوستيك</div>
-<section class="section wrap" id="story"><div class="story"><div class="story-photo"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/22af4e02807f0e59cc3fb729cb6f5e98.jpg" alt="تفاصيل منتج ANGUSTIQ"></div><div class="story-copy"><div class="kicker">تجربة أنغوستيك</div><h2>تفاصيل صغيرة…<br>تصنع فرقاً كبيراً.</h2><p>صُممت تجربة ANGUSTIQ لعشاق الوجبات الخفيفة ذات القوام المميز. شرائح رقيقة ومقرمشة من لحم Angus، لتستمتع بتجربة مختلفة في أي وقت.</p><div class="points"><div class="point"><b>شرائح رقيقة</b><span>قوام خفيف ومقرمش في كل قضمة.</span></div><div class="point"><b>لحم Angus</b><span>المكوّن الأساسي لتجربة ANGUSTIQ.</span></div><div class="point"><b>لحظاتك الخاصة</b><span>خيار مميز للمشاركة والاستمتاع.</span></div><div class="point"><b>اختر باقتك</b><span>ثلاثة خيارات تناسب احتياجك.</span></div></div></div></div></section>
-<section class="section" id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">تفاصيل المنتج</div><h2>اكتشف ANGUSTIQ عن قرب</h2><p>استعرض صور المنتج وتفاصيله عن قرب.</p></div><div class="gallery">
+<section class="section wrap" id="story"><div class="story"><div class="story-photo"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/22af4e02807f0e59cc3fb729cb6f5e98.jpg" alt="تفاصيل منتج أنغوستيك"></div><div class="story-copy"><div class="kicker">تجربة أنغوستيك</div><h2>تفاصيل صغيرة…<br>تصنع فرقاً كبيراً.</h2><p>صُممت تجربة أنغوستيك لعشاق الوجبات الخفيفة ذات القوام المميز. شرائح رقيقة ومقرمشة من لحم أنغوس، لتستمتع بتجربة مختلفة في أي وقت.</p><div class="points"><div class="point"><b>شرائح رقيقة</b><span>قوام خفيف ومقرمش في كل قضمة.</span></div><div class="point"><b>لحم Angus</b><span>المكوّن الأساسي لتجربة أنغوستيك.</span></div><div class="point"><b>لحظاتك الخاصة</b><span>خيار مميز للمشاركة والاستمتاع.</span></div><div class="point"><b>اختر باقتك</b><span>ثلاثة خيارات تناسب احتياجك.</span></div></div></div></div></section>
+<section class="section" id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">تفاصيل المنتج</div><h2>اكتشف أنغوستيك عن قرب</h2><p>استعرض صور المنتج وتفاصيله عن قرب.</p></div><div class="gallery">
 <figure><img loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3b63ce23aeb67223a6a18a1c4f713307.jpg" alt="تفاصيل منتج أنغوستيك 1"></figure>
 <figure><img loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3e0fb2256a13d669db3c67f7568d325e.jpg" alt="تفاصيل منتج أنغوستيك 2"></figure>
 <figure><img loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/67df15f3a80f408916e700f0dfeb6c10.jpg" alt="تفاصيل منتج أنغوستيك 3"></figure>
@@ -55,9 +137,9 @@ footer{background:var(--ink);color:#e9e2d5;padding:45px 0 30px}.footrow{display:
 </div></div></section>
 <section class="section purchase" id="offers"><div class="wrap"><div class="section-head"><div class="kicker">اختر باقتك</div><h2>اختر باقتك المفضلة</h2><p>كل ما عليك هو اختيار الباقة المناسبة وإدخال بيانات التواصل.</p></div>
 <div class="offers">
-<div class="offer selected" data-pack="1" data-price="187"><small>الباقة الأولى</g/small><h3>باقة واحدة</h3><div class="price">187 <span class="currency">ر.س</span></div><p>للتجربة الأولى</p><span class="select-label">اختيار هذه الباقة</span></div>
-<div class="offer" data-pack="2" data-price="218"><small>الباقة الثانية</g/small><h3>باقة قطعتين</h3><div class="price">218 <span class="currency">ر.س</span></div><p>استمتع بكمية أكبر</p><span class="select-label">اختيار هذه الباقة</span></div>
-<div class="offer popular" data-pack="3" data-price="245"><small>الباقة الثالثة</g/small><h3>باقة 3 قطع</h3><div class="price">245 <span class="currency">ر.س</span></div><p>أفضل قيمة بين الباقات</p><span class="select-label">اختيار هذه الباقة</span></div>
+<div class="offer selected" data-pack="1" data-price="187"><small>الباقة الأولى</small><h3>باقة واحدة</h3><div class="price">187 <span class="currency">ر.س</span></div><p>للتجربة الأولى</p><span class="select-label">اختيار هذه الباقة</span></div>
+<div class="offer" data-pack="2" data-price="218"><small>الباقة الثانية</small><h3>باقة قطعتين</h3><div class="price">218 <span class="currency">ر.س</span></div><p>استمتع بكمية أكبر</p><span class="select-label">اختيار هذه الباقة</span></div>
+<div class="offer popular" data-pack="3" data-price="245"><small>الباقة الثالثة</small><h3>باقة 3 قطع</h3><div class="price">245 <span class="currency">ر.س</span></div><p>أفضل قيمة بين الباقات</p><span class="select-label">اختيار هذه الباقة</span></div>
 </div>
 <div class="orderbox"><h3>ابدأ طلبك</h3><p>أدخل الاسم ورقم الهاتف للمتابعة.</p><form id="orderForm"><div class="fields"><div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div><div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" name="phone" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="tel" required></div></div><div class="order-summary"><span id="summaryPack">الباقة: واحدة</span><strong id="summaryPrice">187 ر.س</strong></div><button class="btn" type="submit">تأكيد الطلب</button><div class="fineprint">سيتم تفعيل إرسال الطلبات بعد ربط بوابة الطلبات الخاصة بالمتجر. لا يتم إرسال بياناتك حالياً.</div><div class="notice" id="notice" role="status">واجهة الطلب جاهزة، لكن لم يتم ربطها بعد بخدمة استقبال الطلبات. أرسل رابط Google Apps Script الذي ينتهي بـ /exec لتفعيل استقبال الطلبات في Google Sheets.</div></form></div>
 </div></section>
