@@ -109,15 +109,51 @@ footer{padding-top:52px}
  .sticky{padding:10px 13px}
 }
 
+
+/* Hero: two full-screen editorial image columns */
+.hero.hero-gallery{
+  width:100%;max-width:none;margin:0;padding:22px clamp(14px,2.4vw,36px) 34px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);
+  align-items:stretch;min-height:calc(100svh - 126px);height:calc(100svh - 126px);
+}
+.hero-gallery .hero-image-card{
+  margin:0;min-width:0;min-height:0;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;padding:12px;
+  background:linear-gradient(145deg,#f4eee2 0%,#d9c9ad 100%);
+  border:1px solid rgba(157,119,62,.48);border-radius:12px;
+  box-shadow:0 22px 55px rgba(35,29,19,.16),inset 0 0 0 1px rgba(255,255,255,.65);
+}
+.hero-gallery .hero-image-card:before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.82);
+  border-radius:7px;pointer-events:none;z-index:1;
+}
+.hero-gallery .hero-image-card img{
+  display:block;width:100%;height:100%;min-height:0;object-fit:contain;
+  object-position:center;border-radius:5px;filter:drop-shadow(0 8px 16px rgba(30,22,12,.12));
+}
+@media(max-width:800px){
+  .hero.hero-gallery{
+    height:auto;min-height:0;grid-template-columns:1fr;gap:14px;
+    padding:14px 10px 24px;
+  }
+  .hero-gallery .hero-image-card{height:min(72svh,680px);padding:8px;border-radius:9px}
+  .hero-gallery .hero-image-card:before{inset:7px}
+  .hero-gallery .hero-image-card img{width:100%;height:100%;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
 <div class="topline">أنغوستيك — تجربة قرمشة مختلفة لعشاق النكهة</div>
 <header class="wrap"><a class="brand" href="#">ANGUS<span>TIQ</span></a><nav class="nav"><a href="#story">عن المنتج</a><a href="#gallery">التفاصيل</a><a href="#offers">الباقات</a></nav><a class="header-cta" href="#offers">اكتشف الباقات</a></header>
 <main>
-<section class="hero wrap">
-<div class="hero-copy"><div class="eyebrow">طريقة جديدة للاستمتاع بلحم أنغوس</div><h1>قرمشة تُلفت انتباهك.<br><em>ونكهة تستحق التجربة.</em></h1><p class="lead">تعرّف على شرائح أنغوستيك الرقيقة والمقرمشة من لحم أنغوس — تجربة لذيذة تضيف لمسة مختلفة إلى لحظاتك اليومية.</p><div class="hero-actions"><a class="btn" href="#offers">اختر باقتك الآن</a><a class="ghost" href="#story">اكتشف أنغوستيك</a></div><div class="hero-note">اختر الكمية المناسبة لك من الباقات المتاحة أدناه.</div></div>
-<div class="hero-visual"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/18055572f4e7502b370d7f1142e7f5c7.jpg" alt="شرائح أنغوس المقرمشة من أنغوستيك"><div class="hero-tag"><b>أنغوستيك / الأصلي</b>شرائح أنغوس رقيقة ومقرمشة</div></div>
+<section class="hero hero-gallery" aria-label="صور أنغوستيك الرئيسية">
+  <figure class="hero-image-card hero-image-primary">
+    <img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/18055572f4e7502b370d7f1142e7f5c7.jpg" alt="شرائح أنغوس المقرمشة من أنغوستيك">
+  </figure>
+  <figure class="hero-image-card hero-image-secondary">
+    <img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3e0fb2256a13d669db3c67f7568d325e.jpg" alt="تصميم باستشر هنتر لشرائح أنغوس المقرمشة">
+  </figure>
 </section>
 <div class="marquee">أنغوستيك <span>✦</span> شرائح رقيقة ومقرمشة <span>✦</span> لحم أنغوس <span>✦</span> قرمشة بطابع مميز <span>✦</span> أنغوستيك</div>
 <section class="section wrap" id="story"><div class="story"><div class="story-photo"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/22af4e02807f0e59cc3fb729cb6f5e98.jpg" alt="تفاصيل منتج أنغوستيك"></div><div class="story-copy"><div class="kicker">تجربة أنغوستيك</div><h2>تفاصيل صغيرة…<br>تصنع فرقاً كبيراً.</h2><p>صُممت تجربة أنغوستيك لعشاق الوجبات الخفيفة ذات القوام المميز. شرائح رقيقة ومقرمشة من لحم أنغوس، لتستمتع بتجربة مختلفة في أي وقت.</p><div class="points"><div class="point"><b>شرائح رقيقة</b><span>قوام خفيف ومقرمش في كل قضمة.</span></div><div class="point"><b>لحم Angus</b><span>المكوّن الأساسي لتجربة أنغوستيك.</span></div><div class="point"><b>لحظاتك الخاصة</b><span>خيار مميز للمشاركة والاستمتاع.</span></div><div class="point"><b>اختر باقتك</b><span>ثلاثة خيارات تناسب احتياجك.</span></div></div></div></div></section>
