@@ -187,7 +187,7 @@ snaptr('track','VIEW_CONTENT',{item_ids:['ANGUSTIQ'],item_category:'Food & Bever
 <div class="offer" data-pack="2" data-price="218"><small>الباقة الثانية</small><h3>باقة قطعتين</h3><div class="price">218 <span class="currency">ر.س</span></div><p>استمتع بكمية أكبر</p><span class="select-label">اختيار هذه الباقة</span></div>
 <div class="offer popular" data-pack="3" data-price="245"><small>الباقة الثالثة</small><h3>باقة 3 قطع</h3><div class="price">245 <span class="currency">ر.س</span></div><p>أفضل قيمة بين الباقات</p><span class="select-label">اختيار هذه الباقة</span></div>
 </div>
-<div class="orderbox"><h3>ابدأ طلبك</h3><p>أدخل الاسم ورقم الهاتف للمتابعة.</p><form id="orderForm"><div class="fields"><div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div><div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" name="phone" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="tel" required></div></div><div class="order-summary"><span id="summaryPack">الباقة: واحدة</span><strong id="summaryPrice">187 ر.س</strong></div><button class="btn" type="submit">تأكيد الطلب</button><div class="fineprint">سيتم تفعيل إرسال الطلبات بعد ربط بوابة الطلبات الخاصة بالمتجر. لا يتم إرسال بياناتك حالياً.</div><div class="notice" id="notice" role="status">واجهة الطلب جاهزة، لكن لم يتم ربطها بعد بخدمة استقبال الطلبات. أرسل رابط Google Apps Script الذي ينتهي بـ /exec لتفعيل استقبال الطلبات في Google Sheets.</div></form></div>
+<div class="orderbox"><h3>ابدأ طلبك</h3><p>أدخل الاسم ورقم الهاتف للمتابعة.</p><form id="orderForm"><div class="fields"><div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div><div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" name="phone" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="tel" required></div></div><div class="order-summary"><span id="summaryPack">الباقة: واحدة</span><strong id="summaryPrice">187 ر.س</strong></div><button class="btn" type="submit">تأكيد الطلب</button><div class="fineprint">الدفع عند الاستلام — سنتواصل معك لتأكيد الطلب.</div><div class="notice" id="notice" role="status" aria-live="polite"></div></form></div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="footrow"><div><div class="footbrand">ANGUSTIQ</div><p>شرائح لحم أنغوس الرقيقة والمقرمشة<br>تجربة قرمشة مختلفة.</p></div><a href="#offers" class="btn">اختر باقتك</a></div><div class="copyright">© <span id="year"></span> أنغوستيك. جميع الحقوق محفوظة.</div></div></footer>
@@ -203,7 +203,35 @@ const orderForm=document.getElementById('orderForm');
 orderForm.addEventListener('focusin',()=>{if(!snapCheckoutStarted){snapCheckoutStarted=true;snapTrack('START_CHECKOUT');}});
 orderForm.addEventListener('submit',()=>{if(!snapCheckoutStarted){snapCheckoutStarted=true;snapTrack('START_CHECKOUT');}});
 
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const phone=document.getElementById('customerPhone').value.replace(/[\s-]/g,'');if(!/^(05\d{8}|5\d{8}|\+?9665\d{8})$/.test(phone)){const n=document.getElementById('notice');n.textContent='يرجى إدخال رقم هاتف سعودي صحيح.';n.style.display='block';return;}const n=document.getElementById('notice');n.textContent='واجهة الطلب جاهزة، لكن لم يتم ربطها بعد بخدمة استقبال الطلبات. لم يتم إرسال الطلب أو حفظ بياناتك. أرسل رابط Google Apps Script الذي ينتهي بـ /exec لتفعيل الطلبات.';n.style.display='block';});
+const ORDER_API='https://script.google.com/macros/s/AKfycbxxBGHE4mZ5iDdplvvaFxVhrHoOMETyRoafgk8iG-DGx9vhY27JgFhc3VHFBO22hu4x0w/exec';
+const submitButton=orderForm.querySelector('button[type="submit"]');
+const notice=document.getElementById('notice');
+function makeOrderId(){return 'ANG-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();}
+function getUtm(){const q=new URLSearchParams(location.search);return {utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||'',utm_term:q.get('utm_term')||'',utm_content:q.get('utm_content')||'',sc_click_id:q.get('ScCid')||q.get('sc_click_id')||''};}
+orderForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('customerName').value.trim();
+  const phone=document.getElementById('customerPhone').value.replace(/[\\s-]/g,'');
+  if(!name){notice.textContent='يرجى إدخال الاسم.';notice.style.display='block';return;}
+  if(!/^(05\\d{8}|5\\d{8}|\\+?9665\\d{8})$/.test(phone)){notice.textContent='يرجى إدخال رقم هاتف سعودي صحيح.';notice.style.display='block';return;}
+  const orderId=makeOrderId();
+  const payload={productSku:'ANGUSTIQ-ANGUS-CRISPY',sku:'ANGUSTIQ-ANGUS-CRISPY',offerCode:selected.pack,transactionId:orderId,clientOrderId:orderId,name:name,phone:phone,pageUrl:location.href,source:'ANGUSTIQ Website',utm:getUtm()};
+  submitButton.disabled=true;submitButton.textContent='جارٍ إرسال طلبك...';notice.textContent='جارٍ إرسال طلبك، يرجى الانتظار.';notice.style.display='block';
+  try{
+    const response=await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
+    const result=await response.json();
+    if(!result || result.ok!==true || result.saved!==true){throw new Error(result&&result.error?result.error:'تعذر تأكيد حفظ الطلب.');}
+    snapTrack('PURCHASE',{price:selected.price,currency:'SAR',transaction_id:orderId,number_items:selected.pack,item_ids:['ANGUSTIQ-ANGUS-CRISPY']});
+    notice.textContent='تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد التفاصيل.';
+    notice.style.display='block';notice.classList.add('success');
+    orderForm.reset();
+  }catch(err){
+    notice.textContent='لم نتمكن من تأكيد إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل معنا.';
+    notice.style.display='block';console.error('ANGUSTIQ order submission:',err);
+  }finally{
+    submitButton.disabled=false;submitButton.textContent='تأكيد الطلب';
+  }
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
