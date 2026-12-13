@@ -218,6 +218,26 @@ main,header,footer,.wrap,.hero,.purchase,.checkout-panel{min-width:0}
 .hero-gallery,.hero-gallery .hero-image-card,.gallery,.gallery figure{overflow:hidden}
 .hero-gallery img,.gallery img,.story-photo img{user-select:none;-webkit-user-drag:none}
 
+
+/* إظهار صورة قسم تفاصيل المنتج كاملة دون قص */
+.story-photo{
+  height:auto!important;
+  aspect-ratio:auto!important;
+  overflow:hidden;
+}
+.story-photo img{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-height:none;
+  object-fit:contain!important;
+  object-position:center;
+}
+@media(max-width:800px){
+  .story-photo{height:auto!important;aspect-ratio:auto!important}
+  .story-photo img{height:auto!important;object-fit:contain!important}
+}
+
 </style>
 
 <!-- Snapchat Pixel: ANGUSTIQ only -->
