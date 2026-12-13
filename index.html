@@ -211,9 +211,9 @@ function getUtm(){const q=new URLSearchParams(location.search);return {utm_sourc
 orderForm.addEventListener('submit',async e=>{
   e.preventDefault();
   const name=document.getElementById('customerName').value.trim();
-  const phone=document.getElementById('customerPhone').value.replace(/[\\s-]/g,'');
+  const phone=document.getElementById('customerPhone').value.replace(/[\s-]/g,'');
   if(!name){notice.textContent='يرجى إدخال الاسم.';notice.style.display='block';return;}
-  if(!/^(05\\d{8}|5\\d{8}|\\+?9665\\d{8})$/.test(phone)){notice.textContent='يرجى إدخال رقم هاتف سعودي صحيح.';notice.style.display='block';return;}
+  if(!/^(05\d{8}|5\d{8}|\+?9665\d{8})$/.test(phone)){notice.textContent='يرجى إدخال رقم هاتف سعودي صحيح.';notice.style.display='block';return;}
   const orderId=makeOrderId();
   const payload={productSku:'ANGUSTIQ-ANGUS-CRISPY',sku:'ANGUSTIQ-ANGUS-CRISPY',offerCode:selected.pack,transactionId:orderId,clientOrderId:orderId,name:name,phone:phone,pageUrl:location.href,source:'ANGUSTIQ Website',utm:getUtm()};
   submitButton.disabled=true;submitButton.textContent='جارٍ إرسال طلبك...';notice.textContent='جارٍ إرسال طلبك، يرجى الانتظار.';notice.style.display='block';
