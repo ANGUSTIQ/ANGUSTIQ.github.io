@@ -142,6 +142,16 @@ footer{padding-top:52px}
 }
 
 </style>
+
+<!-- Snapchat Pixel: ANGUSTIQ only -->
+<script>
+(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var r=t.createElement('script');r.async=true;r.src=n;var s=t.getElementsByTagName('script')[0];s.parentNode.insertBefore(r,s)})(window,document,'https://sc-static.net/scevent.min.js');
+snaptr('init','233915bf-25f6-4119-9362-701fe3212185');
+snaptr('track','PAGE_VIEW');
+snaptr('track','VIEW_CONTENT',{item_ids:['ANGUSTIQ'],item_category:'Food & Beverage',price:187,currency:'SAR'});
+</script>
+<!-- End Snapchat Pixel -->
+
 </head>
 <body>
 <div class="topline">أنغوستيك — تجربة قرمشة مختلفة لعشاق النكهة</div>
@@ -186,6 +196,13 @@ footer{padding-top:52px}
 const offers=[...document.querySelectorAll('.offer')];let selected={pack:1,price:187};
 function choose(el){offers.forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selected={pack:Number(el.dataset.pack),price:Number(el.dataset.price)};document.getElementById('summaryPack').textContent='الباقة: '+(selected.pack===1?'واحدة':selected.pack===2?'قطعتان':'3 قطع');document.getElementById('summaryPrice').textContent=selected.price+' ر.س';document.getElementById('stickyPrice').textContent=selected.price+' SAR';}
 offers.forEach(el=>el.addEventListener('click',()=>choose(el)));
+function snapTrack(eventName,extra){if(typeof window.snaptr==='function'){window.snaptr('track',eventName,Object.assign({item_ids:['ANGUSTIQ'],item_category:'Food & Beverage',price:selected.price,currency:'SAR',number_items:selected.pack},extra||{}));}}
+offers.forEach(el=>el.addEventListener('click',()=>snapTrack('ADD_CART')));
+let snapCheckoutStarted=false;
+const orderForm=document.getElementById('orderForm');
+orderForm.addEventListener('focusin',()=>{if(!snapCheckoutStarted){snapCheckoutStarted=true;snapTrack('START_CHECKOUT');}});
+orderForm.addEventListener('submit',()=>{if(!snapCheckoutStarted){snapCheckoutStarted=true;snapTrack('START_CHECKOUT');}});
+
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const phone=document.getElementById('customerPhone').value.replace(/[\s-]/g,'');if(!/^(05\d{8}|5\d{8}|\+?9665\d{8})$/.test(phone)){const n=document.getElementById('notice');n.textContent='يرجى إدخال رقم هاتف سعودي صحيح.';n.style.display='block';return;}const n=document.getElementById('notice');n.textContent='واجهة الطلب جاهزة، لكن لم يتم ربطها بعد بخدمة استقبال الطلبات. لم يتم إرسال الطلب أو حفظ بياناتك. أرسل رابط Google Apps Script الذي ينتهي بـ /exec لتفعيل الطلبات.';n.style.display='block';});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
