@@ -210,6 +210,14 @@ img,video,iframe{max-width:100%}
   .gallery img{width:100%;height:auto;object-fit:contain}
 }
 
+
+/* تثبيت العرض ومنع الانزلاق الأفقي على الهاتف */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+body{margin-inline:0}
+main,header,footer,.wrap,.hero,.purchase,.checkout-panel{min-width:0}
+.hero-gallery,.hero-gallery .hero-image-card,.gallery,.gallery figure{overflow:hidden}
+.hero-gallery img,.gallery img,.story-photo img{user-select:none;-webkit-user-drag:none}
+
 </style>
 
 <!-- Snapchat Pixel: ANGUSTIQ only -->
@@ -234,6 +242,17 @@ snaptr('track','VIEW_CONTENT',{item_ids:['ANGUSTIQ'],item_category:'Food & Bever
     <img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3e0fb2256a13d669db3c67f7568d325e.jpg" alt="تصميم باستشر هنتر لشرائح أنغوس المقرمشة">
   </figure>
 </section>
+<section class="section purchase" id="offers"><div class="wrap"><div class="section-head"><div class="kicker">خطوتان فقط لإتمام طلبك</div><h2>اطلب أنغوستيك بكل سهولة</h2><p>اختر الباقة التي تناسبك، ثم أدخل اسمك ورقم هاتفك. الدفع عند الاستلام.</p></div>
+<div class="checkout-panel" id="checkout-panel">
+<div class="checkout-column packages-column"><div class="column-heading"><span>١</span><div><h3>اختر الباقة</h3><p>اضغط على الباقة المناسبة لك</p></div></div>
+<div class="offers">
+<div class="offer selected" role="radio" aria-checked="true" tabindex="0" data-pack="1" data-price="187"><small>باقة التجربة</small><h3>عبوة واحدة</h3><div class="price">187 <span class="currency">ر.س</span></div><p>اختيار مناسب للتجربة</p><span class="select-label">✓ الباقة المختارة</span></div>
+<div class="offer" role="radio" aria-checked="false" tabindex="0" data-pack="2" data-price="218"><small>الباقة المتوسطة</small><h3>عبوتان</h3><div class="price">218 <span class="currency">ر.س</span></div><p>كمية أكبر للاستمتاع</p><span class="select-label">اضغط لاختيار هذه الباقة</span></div>
+<div class="offer popular" role="radio" aria-checked="false" tabindex="0" data-pack="3" data-price="245"><small>الباقة الأكبر</small><h3>3 عبوات</h3><div class="price">245 <span class="currency">ر.س</span></div><p>أفضل قيمة بين الباقات</p><span class="select-label">اضغط لاختيار هذه الباقة</span></div>
+</div></div>
+<div class="orderbox" id="orderbox"><div class="form-step-title"><span>٢</span><div><h3>بيانات إتمام الطلب</h3><p>أدخل اسمك ورقم هاتفك لإتمام الطلب.</p></div></div><form id="orderForm"><div class="fields"><div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div><div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" name="phone" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="tel" required></div></div><div class="order-summary"><div><small>طلبك المختار</small><span id="summaryPack">عبوة واحدة</span></div><div class="summary-total"><small>الإجمالي عند الاستلام</small><strong id="summaryPrice">187 ر.س</strong></div></div><button class="btn" type="submit">تأكيد الطلب — الدفع عند الاستلام</button><div class="fineprint">لا تحتاج إلى الدفع الآن. سنتواصل معك على الهاتف لتأكيد الطلب قبل الشحن.</div><div class="notice" id="notice" role="status" aria-live="polite"></div></form></div>
+</div></div></section>
+
 <div class="marquee">أنغوستيك <span>✦</span> شرائح رقيقة ومقرمشة <span>✦</span> لحم أنغوس <span>✦</span> قرمشة بطابع مميز <span>✦</span> أنغوستيك</div>
 <section class="section wrap" id="story"><div class="story"><div class="story-photo"><img src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/22af4e02807f0e59cc3fb729cb6f5e98.jpg" alt="تفاصيل منتج أنغوستيك"></div><div class="story-copy"><div class="kicker">تجربة أنغوستيك</div><h2>تفاصيل صغيرة…<br>تصنع فرقاً كبيراً.</h2><p>صُممت تجربة أنغوستيك لعشاق الوجبات الخفيفة ذات القوام المميز. شرائح رقيقة ومقرمشة من لحم أنغوس، لتستمتع بتجربة مختلفة في أي وقت.</p><div class="points"><div class="point"><b>شرائح رقيقة</b><span>قوام خفيف ومقرمش في كل قضمة.</span></div><div class="point"><b>لحم Angus</b><span>المكوّن الأساسي لتجربة أنغوستيك.</span></div><div class="point"><b>لحظاتك الخاصة</b><span>خيار مميز للمشاركة والاستمتاع.</span></div><div class="point"><b>اختر باقتك</b><span>ثلاثة خيارات تناسب احتياجك.</span></div></div></div></div></section>
 <section class="section" id="gallery"><div class="wrap"><div class="section-head"><div class="kicker">تفاصيل المنتج</div><h2>اكتشف أنغوستيك عن قرب</h2><p>استعرض صور المنتج وتفاصيله عن قرب.</p></div><div class="gallery">
@@ -250,16 +269,7 @@ snaptr('track','VIEW_CONTENT',{item_ids:['ANGUSTIQ'],item_category:'Food & Bever
 <figure><img loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/de5d6ce5839659aeba93ca7e9d7c78c6.jpg" alt="تفاصيل منتج أنغوستيك 11"></figure>
 <figure><img loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/e60e13780491d455ae81b91ef4dcf281.jpg" alt="تفاصيل منتج أنغوستيك 12"></figure>
 </div></div></section>
-<section class="section purchase" id="offers"><div class="wrap"><div class="section-head"><div class="kicker">خطوتان فقط لإتمام طلبك</div><h2>اطلب أنغوستيك بكل سهولة</h2><p>اختر الباقة التي تناسبك، ثم أدخل اسمك ورقم هاتفك. الدفع عند الاستلام.</p></div>
-<div class="checkout-panel" id="checkout-panel">
-<div class="checkout-column packages-column"><div class="column-heading"><span>١</span><div><h3>اختر الباقة</h3><p>اضغط على الباقة المناسبة لك</p></div></div>
-<div class="offers">
-<div class="offer selected" role="radio" aria-checked="true" tabindex="0" data-pack="1" data-price="187"><small>باقة التجربة</small><h3>عبوة واحدة</h3><div class="price">187 <span class="currency">ر.س</span></div><p>اختيار مناسب للتجربة</p><span class="select-label">✓ الباقة المختارة</span></div>
-<div class="offer" role="radio" aria-checked="false" tabindex="0" data-pack="2" data-price="218"><small>الباقة المتوسطة</small><h3>عبوتان</h3><div class="price">218 <span class="currency">ر.س</span></div><p>كمية أكبر للاستمتاع</p><span class="select-label">اضغط لاختيار هذه الباقة</span></div>
-<div class="offer popular" role="radio" aria-checked="false" tabindex="0" data-pack="3" data-price="245"><small>الباقة الأكبر</small><h3>3 عبوات</h3><div class="price">245 <span class="currency">ر.س</span></div><p>أفضل قيمة بين الباقات</p><span class="select-label">اضغط لاختيار هذه الباقة</span></div>
-</div></div>
-<div class="orderbox" id="orderbox"><div class="form-step-title"><span>٢</span><div><h3>بيانات إتمام الطلب</h3><p>أدخل اسمك ورقم هاتفك لإتمام الطلب.</p></div></div><form id="orderForm"><div class="fields"><div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" placeholder="الاسم الكامل" autocomplete="name" required></div><div class="field"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" name="phone" placeholder="05xxxxxxxx" inputmode="tel" autocomplete="tel" required></div></div><div class="order-summary"><div><small>طلبك المختار</small><span id="summaryPack">عبوة واحدة</span></div><div class="summary-total"><small>الإجمالي عند الاستلام</small><strong id="summaryPrice">187 ر.س</strong></div></div><button class="btn" type="submit">تأكيد الطلب — الدفع عند الاستلام</button><div class="fineprint">لا تحتاج إلى الدفع الآن. سنتواصل معك على الهاتف لتأكيد الطلب قبل الشحن.</div><div class="notice" id="notice" role="status" aria-live="polite"></div></form></div>
-</div></div></section>
+
 </main>
 <footer><div class="wrap"><div class="footrow"><div><div class="footbrand">ANGUSTIQ</div><p>شرائح لحم أنغوس الرقيقة والمقرمشة<br>تجربة قرمشة مختلفة.</p></div><a href="#offers" class="btn">اختر باقتك</a></div><div class="copyright">© <span id="year"></span> أنغوستيك. جميع الحقوق محفوظة.</div></div></footer>
 <div class="sticky"><div><small style="display:block;font-size:9px;color:#c8bdab">تبدأ الباقات من</small><strong id="stickyPrice">187 ر.س</strong></div><a class="btn" href="#checkout-panel">اختر الباقة</a></div>
