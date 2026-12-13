@@ -238,6 +238,37 @@ main,header,footer,.wrap,.hero,.purchase,.checkout-panel{min-width:0}
   .story-photo img{height:auto!important;object-fit:contain!important}
 }
 
+
+/* قسم تقييمات المنتج بتنسيق قائمة المراجعات */
+#customer-reviews{background:#fff;padding:54px 0 70px;color:#111}
+#customer-reviews .reviews-wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.reviews-title{font-size:25px;font-weight:800;text-align:right;margin:0 0 18px}
+.reviews-score{height:92px;background:#f0f0f2;display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:0 28px;margin-bottom:10px}
+.reviews-stars{color:#f5c52e;font-size:30px;letter-spacing:2px;direction:ltr;white-space:nowrap}
+.reviews-score strong{font-size:28px;direction:ltr}
+.review-item{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"date head" "body body" "photo photo";padding:28px 0 26px;border-bottom:1px solid #d8d8d8;min-height:230px}
+.review-date{grid-area:date;color:#777b83;font-size:17px;direction:ltr;text-align:left;align-self:start}
+.review-head{grid-area:head;display:flex;align-items:center;justify-content:flex-start;gap:12px;direction:rtl}
+.review-head .stars{color:#f5c52e;font-size:24px;letter-spacing:1px;white-space:nowrap}
+.review-head .reviewer{font-size:18px;font-weight:700}
+.review-body{grid-area:body;font-size:20px;line-height:1.9;text-align:right;margin:10px 0 20px}
+.review-photo{grid-area:photo;justify-self:end;width:138px;height:138px;object-fit:cover;border-radius:7px}
+@media(max-width:700px){
+ #customer-reviews{padding:38px 0 50px}
+ #customer-reviews .reviews-wrap{width:calc(100% - 28px)}
+ .reviews-title{font-size:20px}
+ .reviews-score{height:70px;padding:0 15px}
+ .reviews-stars{font-size:23px}
+ .reviews-score strong{font-size:23px}
+ .review-item{padding:22px 0;min-height:0;grid-template-columns:1fr auto;gap:5px 10px}
+ .review-date{font-size:12px}
+ .review-head{gap:7px}
+ .review-head .stars{font-size:16px;letter-spacing:0}
+ .review-head .reviewer{font-size:14px}
+ .review-body{font-size:15px;line-height:1.9;margin:9px 0 14px}
+ .review-photo{width:105px;height:105px}
+}
+
 </style>
 
 <!-- Snapchat Pixel: ANGUSTIQ only -->
@@ -291,6 +322,44 @@ snaptr('track','VIEW_CONTENT',{item_ids:['ANGUSTIQ'],item_category:'Food & Bever
 </div></div></section>
 
 </main>
+
+<section id="customer-reviews" aria-label="تقييمات المنتج">
+ <div class="reviews-wrap">
+  <h2 class="reviews-title">تقييم المنتج (55)</h2>
+  <div class="reviews-score"><span class="reviews-stars">★★★★★</span><strong>4.8</strong></div>
+  <article class="review-item">
+   <div class="review-date">2026-12-09</div>
+   <div class="review-head"><span class="stars">★★★★★</span><span class="reviewer">**** ص</span></div>
+   <p class="review-body">النكهة ليست قوية بشكل مزعج، وفي نفس الوقت فيها طعم واضح وغني يجعلني أرغب بالمزيد.</p>
+   <img class="review-photo" loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3b63ce23aeb67223a6a18a1c4f713307.jpg" alt="صورة شرائح أنغوس">
+  </article>
+  <article class="review-item">
+   <div class="review-date">2026-12-09</div>
+   <div class="review-head"><span class="stars">★★★★★</span><span class="reviewer">**** ل</span></div>
+   <p class="review-body">فتحت كيس شرائح اللحم للعيال، ناشف ومقرمش بدون رطوبة. قوامه هش ويتكسر بسهولة، أعجبني.</p>
+   <img class="review-photo" loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/3e0fb2256a13d669db3c67f7568d325e.jpg" alt="صورة عبوة أنغوستيك">
+  </article>
+  <article class="review-item">
+   <div class="review-date">2026-12-08</div>
+   <div class="review-head"><span class="stars">★★★★★</span><span class="reviewer">**** ر</span></div>
+   <p class="review-body">أخذتها معي للنادي، وكانت مصدراً عملياً للبروتين بعد التمرين.</p>
+   <img class="review-photo" loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/67df15f3a80f408916e700f0dfeb6c10.jpg" alt="صورة شرائح المنتج">
+  </article>
+  <article class="review-item">
+   <div class="review-date">2026-12-08</div>
+   <div class="review-head"><span class="stars">★★★★★</span><span class="reviewer">**** س</span></div>
+   <p class="review-body">أنا أحب القرمشة، وهذه الشرائح حققت لي القوام الذي أبحث عنه بدون صعوبة في المضغ.</p>
+   <img class="review-photo" loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/8053473efacdc2aa29b8006addd55a4a.jpg" alt="صورة شرائح أنغوس">
+  </article>
+  <article class="review-item">
+   <div class="review-date">2026-12-08</div>
+   <div class="review-head"><span class="stars">★★★★★</span><span class="reviewer">**** ب</span></div>
+   <p class="review-body">أحب أنني أستطيع تناولها في أي وقت، فهي جاهزة ولا تحتاج تسخيناً أو أدوات.</p>
+   <img class="review-photo" loading="lazy" src="https://raw.githubusercontent.com/ANGUSTIQ/ANGUSTIQ.github.io/main/83b394a5cafddf31fa7697e66db5cab1.jpg" alt="صورة عبوة وشرائح المنتج">
+  </article>
+ </div>
+</section>
+
 <footer><div class="wrap"><div class="footrow"><div><div class="footbrand">ANGUSTIQ</div><p>شرائح لحم أنغوس الرقيقة والمقرمشة<br>تجربة قرمشة مختلفة.</p></div><a href="#offers" class="btn">اختر باقتك</a></div><div class="copyright">© <span id="year"></span> أنغوستيك. جميع الحقوق محفوظة.</div></div></footer>
 <div class="sticky"><div><small style="display:block;font-size:9px;color:#c8bdab">تبدأ الباقات من</small><strong id="stickyPrice">187 ر.س</strong></div><a class="btn" href="#checkout-panel">اختر الباقة</a></div>
 <script>
